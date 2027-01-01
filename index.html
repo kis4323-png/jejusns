@@ -606,7 +606,7 @@ body.o-lock{overflow:hidden}
     <div class="o-sum">
       <div class="o-total"><small id="oCount">합계 (0박스)</small><strong id="oTotal">0원</strong></div>
       <button class="o-clear" id="oClear" type="button">비우기</button>
-      <button class="o-order" id="oOrder" type="button" onclick="submitOrder()">주문하기</button>
+      <button class="o-order" id="oOrder" type="button" onclick="submitOrder()">주문서 작성</button>
     </div>
   </footer>
 </div>
@@ -876,14 +876,31 @@ function showToast(msg){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
   clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),2400);
 }
-function submitOrder(){
+/* 주문서(구글폼): 담은 상품·수량·합계를 '주문품목' 칸에 미리 채워서 열어요.
+   폼의 '4. 주문품목' 질문이 장문형이어야 채워져요. ORDER_FORM 을 비우면 주문 메일로 보내요. */
+const ORDER_FORM = {
+  url: 'https://docs.google.com/forms/d/1pvLxGErTZGz-pnhN97P_JXCt6KWUw7c61cH08_-5IbI/viewform',
+  itemsEntry: 'entry.625102825',   // 4. 주문품목
+};
+function orderSummary(){
   const rows = [...cart].filter(([,q])=>q>0);
-  if (!rows.length) return;
-  let sum = 0;
+  let sum = 0, boxes = 0;
   const lines = rows.map(([key,q]) => { const [fi,oi] = key.split(':').map(Number), f = FRUITS[fi], o = f.options[oi];
-    sum += q*o.price; return `- ${optName(f,o)} × ${q}박스 (${won(q*o.price)})`; }).join('\n');
+    sum += q*o.price; boxes += q; return `${optName(f,o)} × ${q}박스 (${won(q*o.price)})`; });
+  return { rows, lines, sum, boxes };
+}
+function submitOrder(){
+  const { rows, lines, sum, boxes } = orderSummary();
+  if (!rows.length) return;
+  const text = lines.join('\n') + `\n합계 ${boxes}박스 ${won(sum)}`;
+  if (ORDER_FORM.url){
+    const u = `${ORDER_FORM.url}?usp=pp_url&${ORDER_FORM.itemsEntry}=${encodeURIComponent(text)}`;
+    window.open(u, '_blank', 'noopener');
+    showToast('주문서가 새 창에서 열렸어요. 받는 분 정보를 적고 제출해 주세요');
+    return;
+  }
   const subject = encodeURIComponent('[제주소셜농부] 농산물 주문');
-  const body = encodeURIComponent(`안녕하세요, 다음 상품을 주문하고 싶습니다.\n\n${lines}\n합계: ${won(sum)}\n\n받는 분 성함:\n배송지:\n연락처:\n요청사항:`);
+  const body = encodeURIComponent(`안녕하세요, 다음 상품을 주문하고 싶습니다.\n\n${text}\n\n받는 분 성함:\n배송지:\n연락처:\n요청사항:`);
   location.href = `mailto:kis4323@naver.com?subject=${subject}&body=${body}`;
 }
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
