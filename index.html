@@ -227,10 +227,7 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 .fc-spec dd small{display:block;font-weight:600;font-size:12px;color:var(--ink-2)}
 .fc-spec .tbd{font-style:normal;color:var(--gyul)}
 .fc-opts{display:flex;flex-direction:column;gap:2px}
-.fc-opt{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;border-radius:6px;margin:0 -4px;padding:0 4px}
-.fc-opt input{accent-color:#173A2A;width:14px;height:14px;margin:0;flex:none}
-.fc-opts.single .fc-opt input{display:none}
-.fc-opts:not(.single) .fc-opt:has(input:checked){background:#EEF3EE}
+.fc-opt{white-space:nowrap}
 .fc-btn{margin-top:16px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;font-size:15px;background:#173A2A;color:#fff;cursor:pointer;transition:transform .15s}
 .fc-btn:hover{transform:translateY(-2px)}
 .fc-btn.off{background:#ECEEE9;color:#5C6159;cursor:default;transform:none}
@@ -284,6 +281,83 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
 
 .b-link{font-weight:800;color:var(--sea)}
 .b-link:hover{text-decoration:underline}
+
+/* ORDER SHEET (과일담기) */
+.osheet{position:fixed;inset:0;z-index:80;display:none;background:radial-gradient(circle at 50% 46%,#fff 0%,var(--o-a,#fffaf0) 46%,var(--o-b,#f5ebd6) 100%);color:var(--ink)}
+.osheet.open{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px clamp(14px,2.4vw,32px) max(14px,env(safe-area-inset-bottom))}
+.o-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.o-brand{font-weight:900;font-size:16px;display:flex;align-items:center;gap:10px}
+.o-brand i{width:40px;height:40px;border-radius:14px;background:var(--o-acc,#d97706);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px}
+.o-brand small{display:block;font-weight:700;font-size:12px;color:var(--ink-2)}
+.o-hud{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border:1.5px solid #fff;border-radius:999px;padding:8px 10px 8px 26px;box-shadow:0 12px 32px rgba(45,28,12,.08)}
+.o-name{font-size:clamp(18px,2.3vw,30px);font-weight:900;letter-spacing:-.03em;min-width:clamp(150px,17vw,250px);text-align:center;white-space:nowrap}
+.o-name.ph{font-size:clamp(14px,1.6vw,20px);color:var(--ink-2)}
+.o-div{width:1.5px;height:30px;background:rgba(36,30,25,.12)}
+.o-price{font-size:clamp(20px,2.6vw,34px);font-weight:900;color:var(--o-acc,#d97706);font-variant-numeric:tabular-nums;min-width:clamp(100px,11vw,160px);text-align:right;white-space:nowrap}
+.o-add{border:0;height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(135deg,var(--o-acc,#d97706),var(--o-acc2,#b45309));color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer;white-space:nowrap}
+.o-add:disabled{opacity:.36;cursor:not-allowed}
+.o-close{justify-self:end;width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.86);font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.o-stage{display:grid;grid-template-columns:minmax(200px,1fr) auto minmax(200px,1fr);align-items:center;justify-items:center;min-height:0}
+.o-wing{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;height:100%;width:100%;gap:8px}
+.o-prod{border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s}
+.o-prod:hover{transform:scale(1.05)}
+.o-prod .pic{position:relative;animation:oFloat 3.6s ease-in-out infinite}
+.o-prod:nth-child(2) .pic{animation-delay:-1.2s}.o-prod:nth-child(3) .pic{animation-delay:-2.3s}
+@keyframes oFloat{0%,100%{transform:translateY(0) rotate(-1.3deg)}50%{transform:translateY(-7px) rotate(1.4deg)}}
+.o-prod img{height:clamp(96px,16vh,160px);width:auto;max-width:clamp(140px,17vw,220px);object-fit:contain;filter:drop-shadow(0 13px 18px rgba(45,25,10,.18))}
+.o-prod img.round{width:clamp(96px,16vh,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.o-prod .lbl{font-size:clamp(14px,1.4vw,19px);font-weight:900;background:rgba(255,255,255,.92);padding:5px 15px;border-radius:999px;box-shadow:0 5px 14px rgba(40,26,12,.1);white-space:nowrap}
+.o-prod.sel .lbl{background:var(--o-acc,#d97706);color:#fff}
+.o-basket{position:relative;width:clamp(260px,34vw,450px);aspect-ratio:680/469;margin-top:24px}
+.o-basket img,.o-basket canvas{position:absolute;left:0;width:100%;pointer-events:none}
+.o-basket img{top:0;height:100%;object-fit:contain}
+.o-basket canvas{top:-46%;height:146%;z-index:2}
+.o-basket .front{z-index:3}
+.o-basket .shadow{position:absolute;left:9%;right:9%;bottom:-2%;height:11%;border-radius:50%;background:radial-gradient(ellipse,rgba(60,35,14,.26),transparent 75%);filter:blur(6px)}
+.o-basket.bounce .wrap{animation:oBounce .5s cubic-bezier(.22,1.38,.36,1)}
+.o-basket .wrap{position:absolute;inset:0;transform-origin:50% 85%}
+@keyframes oBounce{0%{transform:scale(1)}25%{transform:scale(1.045,.955) translateY(6px)}60%{transform:scale(.985,1.018) translateY(-3px)}100%{transform:scale(1)}}
+.o-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border:1.5px solid #fff;border-radius:24px;padding:10px 18px;min-height:80px;box-shadow:0 12px 32px rgba(45,28,12,.08)}
+.o-items{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.o-empty{font-weight:800;color:var(--ink-2);font-size:15px}
+.o-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid rgba(36,30,25,.08);border-radius:15px;padding:6px 9px;flex:none}
+.o-chip b{display:block;font-size:14px;white-space:nowrap}.o-chip small{color:var(--o-acc,#d97706);font-weight:800;font-size:13px}
+.o-qty{display:inline-flex;align-items:center;gap:3px;background:rgba(36,30,25,.06);border-radius:999px;padding:2px 3px}
+.o-qty button{width:22px;height:22px;border-radius:50%;border:0;background:#fff;font-weight:900;cursor:pointer}
+.o-qty span{min-width:16px;text-align:center;font-weight:900;font-size:14px}
+.o-sum{display:flex;align-items:center;gap:12px;padding-left:14px;border-left:1.5px solid rgba(36,30,25,.1)}
+.o-total{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.o-total small{font-size:13px;font-weight:800;color:var(--ink-2)}
+.o-total strong{font-size:clamp(20px,2.3vw,30px);color:var(--o-acc,#d97706);font-variant-numeric:tabular-nums;white-space:nowrap}
+.o-clear,.o-order{height:46px;border-radius:15px;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap;padding:0 16px}
+.o-clear{border:1.5px solid rgba(36,30,25,.14);background:rgba(255,255,255,.8);color:var(--ink-2)}
+.o-order{border:0;background:var(--ink);color:#fff;font-size:16.5px;padding:0 24px}
+.o-clear:disabled,.o-order:disabled{opacity:.32;cursor:not-allowed}
+.o-fly{position:fixed;left:0;top:0;z-index:90;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(40,22,8,.26))}
+body.o-lock{overflow:hidden}
+@media (max-width:760px){
+  .osheet.open{gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+  .o-top{grid-template-columns:1fr auto}
+  .o-brand{display:none}
+  .o-hud{gap:7px;padding:6px 7px 6px 12px;border-radius:20px;min-width:0}
+  .o-name{min-width:0;font-size:15px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+  .o-name.ph{font-size:13px}
+  .o-price{min-width:0;font-size:17px}
+  .o-div{height:20px}
+  .o-add{height:36px;padding:0 12px;font-size:13.5px}
+  .o-close{width:36px;height:36px;font-size:16px}
+  .o-stage{grid-template-columns:minmax(90px,1fr) auto minmax(90px,1fr);gap:2px}
+  .o-prod img{height:clamp(58px,10vh,90px);max-width:clamp(84px,26vw,118px)}
+  .o-prod img.round{width:clamp(58px,10vh,90px)}
+  .o-prod .lbl{font-size:11.5px;padding:3px 8px}
+  .o-basket{width:clamp(140px,40vw,210px)}
+  .o-dock{grid-template-columns:1fr;gap:7px;padding:8px 11px;border-radius:20px;min-height:0}
+  .o-empty{font-size:12.5px}
+  .o-chip{padding:4px 7px;gap:5px}.o-chip b{font-size:11.5px}.o-chip small{font-size:11px}
+  .o-sum{border-left:0;border-top:1px solid rgba(36,30,25,.08);padding:7px 0 0;justify-content:flex-end;gap:8px}
+  .o-total{align-items:flex-start;margin-right:auto}.o-total strong{font-size:20px}.o-total small{font-size:11.5px}
+  .o-clear{height:36px;font-size:12.5px;padding:0 10px}.o-order{height:38px;font-size:14px;padding:0 15px}
+}
 
 /* cart / toast */
 .cart-bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:14px;z-index:60;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
@@ -503,8 +577,39 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
   </div>
 </footer>
 
-<div class="cart-bar" id="cartBar"><span>장바구니 <strong id="cartCount">0</strong>박스</span><button onclick="submitOrder()">주문 메일 보내기</button></div>
+<div class="cart-bar" id="cartBar"><span>장바구니 <strong id="cartCount">0</strong>박스</span><button onclick="openOrder(lastFruit)">바구니 보기</button></div>
 <div class="toast" id="toast"></div>
+
+<!-- 과일담기 주문 화면: 카드의 '주문하기'를 누르면 그 품목의 상품만 보여요 -->
+<div class="osheet" id="osheet" role="dialog" aria-modal="true" aria-label="과일 담기">
+  <header class="o-top">
+    <div class="o-brand"><i>🍊</i><div>제주소셜농부 과일담기<small id="oSub">제주 산지직송</small></div></div>
+    <div class="o-hud">
+      <span class="o-name ph" id="oName">상품을 눌러 담아 보세요</span>
+      <span class="o-div"></span>
+      <span class="o-price" id="oPrice">0원</span>
+      <button class="o-add" id="oAdd" type="button" disabled>+ 담기</button>
+    </div>
+    <button class="o-close" type="button" aria-label="닫기" onclick="closeOrder()">✕</button>
+  </header>
+  <main class="o-stage">
+    <section class="o-wing" id="oLeft"></section>
+    <section class="o-basket" id="oBasket"><div class="shadow"></div><div class="wrap">
+      <img src="img/order/basket-back.webp" alt="과일바구니">
+      <canvas id="oCanvas" width="680" height="685"></canvas>
+      <img class="front" src="img/order/basket-front.webp" alt="" aria-hidden="true">
+    </div></section>
+    <section class="o-wing" id="oRight"></section>
+  </main>
+  <footer class="o-dock">
+    <div class="o-items" id="oItems"></div>
+    <div class="o-sum">
+      <div class="o-total"><small id="oCount">합계 (0박스)</small><strong id="oTotal">0원</strong></div>
+      <button class="o-clear" id="oClear" type="button">비우기</button>
+      <button class="o-order" id="oOrder" type="button" onclick="submitOrder()">주문하기</button>
+    </div>
+  </footer>
+</div>
 
 <script>
 /* ============================================================
@@ -519,21 +624,23 @@ const BASE = 'https://kis4323-png.github.io/';
    options : [{size:'10kg', price:40000}, {size:'5kg', price:28000}, ...]
    note    : 가격 아래 작은 글씨 (예: '택배비 포함'), 비워두면 안 보여요
    ready   : false 로 두면 '주문 준비 중' 버튼
+   옵션마다 label(예: '선물용 5kg'), img(상품 사진) 을 더 넣을 수 있어요
+   sprite  : 바구니에 담길 과일 누끼 그림(없으면 color 로 그려요)
    ============================================================ */
 const FRUITS = [
-  { name:'감귤', en:'MANDARIN', badge:'CLASSIC', img:'img/gyul-card.jpg', alt:'바구니에 담긴 제주 감귤', bg:'#D5ECEA',
+  { name:'감귤', sprite:'', color:['#FFD36E','#F2A12E','#D9771A'], en:'MANDARIN', badge:'CLASSIC', img:'img/gyul-card.jpg', alt:'바구니에 담긴 제주 감귤', bg:'#D5ECEA',
     desc:'성산 밭에서 햇볕과 바람을 맞고 자란 제주 감귤. 새콤달콤한 맛이 가장 좋을 때 따서 보내드려요.', season:'11월 ~ 1월',
     options:[{size:'5kg', price:15000}], note:'', ready:true },
-  { name:'황금향', en:'HWANGGEUMHYANG', badge:'PREMIUM', img:'img/hwanggeum-card.jpg', alt:'나무에 달린 황금향', bg:'#FFF1C9',
+  { name:'황금향', sprite:'', color:['#FFE27A','#F5B82E','#D98E14'], en:'HWANGGEUMHYANG', badge:'PREMIUM', img:'img/hwanggeum-card.jpg', alt:'나무에 달린 황금향', bg:'#FFF1C9',
     desc:'노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.', season:'1월 ~ 3월',
     options:[{size:'3kg', price:25000}], note:'', ready:true },
-  { name:'콜라비', en:'KOHLRABI', badge:'SEASONAL', img:'img/kohlrabi-card.jpg', alt:'상자에 담긴 제주 콜라비', bg:'#EDE3F5',
+  { name:'콜라비', sprite:'', color:['#C58BE0','#8C47B5','#5E2A83'], en:'KOHLRABI', badge:'SEASONAL', img:'img/kohlrabi-card.jpg', alt:'상자에 담긴 제주 콜라비', bg:'#EDE3F5',
     desc:'아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.', season:'12월 ~ 2월',
     options:[{size:'3kg', price:12000}], note:'', ready:true },
-  { name:'한라봉', en:'HALLABONG', badge:'SIGNATURE', img:'img/hallabong-card.jpg', alt:'제주 한라봉', bg:'#FFE3C8',
+  { name:'한라봉', sprite:'img/order/hallabong-single.webp', color:['#FFC27A','#F2862B','#C9540F'], en:'HALLABONG', badge:'SIGNATURE', img:'img/hallabong-card.jpg', alt:'제주 한라봉', bg:'#FFE3C8',
     desc:'꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.', season:'2월 ~ 4월',
     options:[{size:'3kg', price:28000}], note:'', ready:true },
-  { name:'레드향', en:'REDHYANG', badge:'PREMIUM', img:'img/redhyang-card.jpg', alt:'하우스에서 익은 레드향', bg:'#F8D6D0',
+  { name:'레드향', sprite:'img/order/redhyang-single.webp', color:['#FF9C6E','#E8562E','#B33A1C'], en:'REDHYANG', badge:'PREMIUM', img:'img/redhyang-card.jpg', alt:'하우스에서 익은 레드향', bg:'#F8D6D0',
     desc:'붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.', season:'1월 ~ 3월',
     options:[{size:'3kg', price:27000}], note:'', ready:true },
 ];
@@ -544,9 +651,9 @@ function renderFruits(){
     const opts = (f.options||[]).slice(0,5);
     const sizes = opts.length ? opts.map(o=>o.size).join(' · ') : TBD;
     const prices = opts.length ? `<span class="fc-opts${opts.length===1?' single':''}">` + opts.map((o,k)=>
-      `<label class="fc-opt"><input type="radio" name="opt${i}" value="${o.size}"${k?'':' checked'}>${o.size} ${won(o.price)}</label>`).join('') +
+      `<span class="fc-opt">${o.size} ${won(o.price)}</span>`).join('') +
       `</span>` + (f.note?`<small>${f.note}</small>`:'') : TBD;
-    const btn = f.ready && opts.length ? `<button class="fc-btn" onclick="addToCart('${f.name}',this)">주문하기</button>`
+    const btn = f.ready && opts.length ? `<button class="fc-btn" onclick="openOrder(${i})">주문하기</button>`
                                        : `<button class="fc-btn off" disabled>주문 준비 중</button>`;
     return `<article class="fcard">
       <div class="fc-art" style="background:${f.bg}"><span class="fc-badge">${f.badge}</span><img class="fc-photo" src="${f.img}" alt="${f.alt}" loading="lazy"></div>
@@ -639,26 +746,133 @@ document.getElementById('workCount').textContent = WORKS.length + '개';
 chips(); render('all');
 
 /* ---------- 장바구니 / 문의 (기존 사이트와 동일 동작) ---------- */
-let cart = {};
-function addToCart(name, btn){
-  const n = 1;
-  const opt = btn.closest('.fcard')?.querySelector('.fc-opt input:checked');
-  if (opt) name = name + ' ' + opt.value;
-  cart[name] = (cart[name]||0) + n;
-  const total = Object.values(cart).reduce((a,b)=>a+b,0);
-  document.getElementById('cartCount').textContent = total;
-  document.getElementById('cartBar').classList.add('show');
-  showToast(`${name} ${n}박스를 담았어요`);
+/* ---------- 과일담기 주문 화면 ---------- */
+const cart = new Map();            // key 'fruit:option' -> 박스 수
+let curFruit = null, curOpt = null, lastFruit = 0;
+const won = n => n.toLocaleString('ko-KR') + '원';
+const $ = id => document.getElementById(id);
+const optName = (f,o) => `${f.name} ${o.label || o.size}`;
+const sprites = {};
+function spriteFor(f){
+  if (!f.sprite) return null;
+  if (!sprites[f.sprite]){ const im = new Image(); im.src = f.sprite; sprites[f.sprite] = im; }
+  return sprites[f.sprite];
 }
+function openOrder(fi){
+  const f = FRUITS[fi]; if (!f) return;
+  curFruit = fi; lastFruit = fi; curOpt = null;
+  const sh = $('osheet');
+  const [c1,c2,c3] = f.color;
+  sh.style.setProperty('--o-a', '#fffaf0'); sh.style.setProperty('--o-b', f.bg);
+  sh.style.setProperty('--o-acc', c2); sh.style.setProperty('--o-acc2', c3);
+  $('oSub').textContent = `제주 산지직송 ${f.name}`;
+  const opts = (f.options||[]).slice(0,5);
+  const half = Math.ceil(opts.length/2);
+  const btn = (o,k) => {
+    const src = o.img || f.sprite || f.img; const round = !o.img && !f.sprite;
+    return `<button class="o-prod" type="button" data-k="${k}"><span class="pic"><img class="${round?'round':''}" src="${src}" alt="${optName(f,o)}" draggable="false"></span><span class="lbl">${optName(f,o)}</span></button>`;
+  };
+  $('oLeft').innerHTML = opts.slice(0,half).map((o,k)=>btn(o,k)).join('');
+  $('oRight').innerHTML = opts.slice(half).map((o,k)=>btn(o,k+half)).join('');
+  sh.querySelectorAll('.o-prod').forEach(b => b.onclick = () => pickOpt(+b.dataset.k, b));
+  $('oName').textContent = '상품을 눌러 담아 보세요'; $('oName').classList.add('ph');
+  $('oPrice').textContent = '0원'; $('oAdd').disabled = true;
+  sh.classList.add('open'); document.body.classList.add('o-lock');
+  if (opts.length === 1) pickOpt(0, sh.querySelector('.o-prod'));
+  renderDock(); drawBasket();
+}
+function closeOrder(){
+  $('osheet').classList.remove('open'); document.body.classList.remove('o-lock');
+  const n = [...cart.values()].reduce((a,b)=>a+b,0);
+  $('cartCount').textContent = n; $('cartBar').classList.toggle('show', n>0);
+}
+function pickOpt(k, b){
+  const f = FRUITS[curFruit], o = f.options[k]; curOpt = k;
+  $('osheet').querySelectorAll('.o-prod').forEach(x => x.classList.toggle('sel', x===b));
+  $('oName').textContent = optName(f,o); $('oName').classList.remove('ph');
+  rollNumber($('oPrice'), o.price); $('oAdd').disabled = false;
+}
+function rollNumber(el, to){
+  const from = parseInt(el.textContent.replace(/\D/g,''))||0, t0 = performance.now();
+  const step = now => { const p = Math.min(1,(now-t0)/420), v = Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+    el.textContent = won(v); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function addCurrent(){
+  if (curOpt === null) return;
+  const key = `${curFruit}:${curOpt}`;
+  cart.set(key, (cart.get(key)||0) + 1);
+  flyToBasket(); renderDock();
+}
+function flyToBasket(){
+  const b = $('osheet').querySelector('.o-prod.sel img'), bk = $('oBasket');
+  if (!b || !bk.animate) { drawBasket(); return; }
+  const r = b.getBoundingClientRect(), t = bk.getBoundingClientRect();
+  const fly = b.cloneNode(); fly.className = 'o-fly' + (b.classList.contains('round')?' round':'');
+  fly.style.width = r.width+'px'; fly.style.height = r.height+'px'; if (b.classList.contains('round')) fly.style.borderRadius = '50%';
+  document.body.appendChild(fly);
+  const dx = t.left + t.width/2 - r.width/2, dy = t.top + t.height*0.25 - r.height/2;
+  fly.animate([
+    { transform:`translate(${r.left}px,${r.top}px) scale(1)`, opacity:1 },
+    { transform:`translate(${(r.left+dx)/2}px,${Math.min(r.top,dy)-120}px) scale(.8)`, opacity:1, offset:.5 },
+    { transform:`translate(${dx}px,${dy}px) scale(.35)`, opacity:.2 }
+  ], { duration:650, easing:'cubic-bezier(.3,.7,.4,1)' }).onfinish = () => {
+    fly.remove(); drawBasket(); bk.classList.remove('bounce'); void bk.offsetWidth; bk.classList.add('bounce');
+  };
+}
+function drawBasket(){
+  const cv = $('oCanvas'), ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
+  const top = 216;                 // 캔버스 위쪽 여유(바구니 높이의 46%)
+  const cx = 340, rimY = top + 150, rx = 238;
+  const items = [];
+  for (const [key,q] of cart) { const [fi] = key.split(':').map(Number); for (let i=0;i<Math.min(q,6);i++) items.push(FRUITS[fi]); }
+  const list = items.slice(0,24), r = 60;
+  list.forEach((f,i) => {
+    const row = Math.floor(i/6), col = i%6, n = Math.min(6, list.length-row*6);
+    const w = (n-1)*r*1.55, x = cx - w/2 + col*r*1.55 + (row%2?r*.4:0), y = rimY + 40 - row*r*1.05;
+    const sp = spriteFor(f);
+    if (sp && sp.complete && sp.naturalWidth) { const h = r*2.3, ww = h*sp.naturalWidth/sp.naturalHeight; ctx.drawImage(sp, x-ww/2, y-h/2, ww, h); }
+    else {
+      const [c1,c2,c3] = f.color, g = ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);
+      g.addColorStop(0,c1); g.addColorStop(.55,c2); g.addColorStop(1,c3);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x,y,r,r*.9,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#4E9A5E'; ctx.beginPath(); ctx.ellipse(x+r*.3,y-r*.95,r*.35,r*.15,-.5,0,Math.PI*2); ctx.fill();
+    }
+  });
+}
+function renderDock(){
+  const rows = [...cart].filter(([,q])=>q>0);
+  $('oItems').innerHTML = rows.length ? rows.map(([key,q]) => {
+    const [fi,oi] = key.split(':').map(Number), f = FRUITS[fi], o = f.options[oi];
+    const src = o.img || f.sprite || f.img;
+    return `<div class="o-chip"><img src="${src}" alt="" style="width:28px;height:28px;object-fit:${f.sprite||o.img?'contain':'cover'};border-radius:${f.sprite||o.img?0:'50%'}">
+      <div><b>${optName(f,o)}</b><small>${won(o.price)}</small></div>
+      <span class="o-qty"><button type="button" onclick="bump('${key}',-1)">−</button><span>${q}</span><button type="button" onclick="bump('${key}',1)">+</button></span></div>`;
+  }).join('') : `<div class="o-empty">상품을 누르고 <b>+ 담기</b>를 누르면 바구니에 차곡차곡 담겨요.</div>`;
+  let n = 0, sum = 0;
+  for (const [key,q] of rows){ const [fi,oi] = key.split(':').map(Number); n += q; sum += q*FRUITS[fi].options[oi].price; }
+  $('oCount').textContent = `합계 (${n}박스)`; rollNumber($('oTotal'), sum);
+  $('oClear').disabled = $('oOrder').disabled = !n;
+}
+function bump(key, d){
+  const q = (cart.get(key)||0) + d; if (q<=0) cart.delete(key); else cart.set(key,q);
+  renderDock(); drawBasket();
+}
+$('oAdd').onclick = addCurrent;
+$('oClear').onclick = () => { cart.clear(); renderDock(); drawBasket(); };
+document.addEventListener('keydown', e => { if (e.key==='Escape' && $('osheet').classList.contains('open')) closeOrder(); });
 function showToast(msg){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
   clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),2400);
 }
 function submitOrder(){
-  const lines = Object.entries(cart).map(([n,c])=>`- ${n} ${c}박스`).join('\n');
-  if(!lines) return;
-  const subject = encodeURIComponent('[제주소셜농부] 농산물 주문 문의');
-  const body = encodeURIComponent(`안녕하세요, 다음 품목을 주문하고 싶습니다.\n\n${lines}\n\n배송지:\n연락처:\n요청사항:`);
+  const rows = [...cart].filter(([,q])=>q>0);
+  if (!rows.length) return;
+  let sum = 0;
+  const lines = rows.map(([key,q]) => { const [fi,oi] = key.split(':').map(Number), f = FRUITS[fi], o = f.options[oi];
+    sum += q*o.price; return `- ${optName(f,o)} × ${q}박스 (${won(q*o.price)})`; }).join('\n');
+  const subject = encodeURIComponent('[제주소셜농부] 농산물 주문');
+  const body = encodeURIComponent(`안녕하세요, 다음 상품을 주문하고 싶습니다.\n\n${lines}\n합계: ${won(sum)}\n\n받는 분 성함:\n배송지:\n연락처:\n요청사항:`);
   location.href = `mailto:kis4323@naver.com?subject=${subject}&body=${body}`;
 }
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
