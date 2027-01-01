@@ -211,7 +211,10 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 .fruit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
 .fcard{background:#fff;display:flex;flex-direction:column}
 .fc-art{position:relative;aspect-ratio:5/4;display:grid;place-items:center}
+.fc-art{overflow:hidden}
 .fc-art svg{width:78%;height:auto}
+.fc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc-badge{z-index:1}
 .fc-badge{position:absolute;left:12px;top:12px;background:#fff;font-family:'Oswald',var(--body);font-weight:600;font-size:11.5px;letter-spacing:.12em;padding:4px 9px;color:var(--ink)}
 .fc-body{padding:22px 18px 20px;display:flex;flex-direction:column;flex:1}
 .fc-body h4{font-size:21px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -465,14 +468,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
     <div class="fruit-grid">
       <article class="fcard">
         <div class="fc-art" style="background:#D5ECEA"><span class="fc-badge">CLASSIC</span>
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <defs><radialGradient id="gFFD36E" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFD36E"/><stop offset=".55" stop-color="#F2A12E"/><stop offset="1" stop-color="#D9771A"/></radialGradient>
-          <filter id="bFFD36E"><feGaussianBlur stdDeviation="5"/></filter></defs>
-          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#000" opacity=".12" filter="url(#bFFD36E)"/>
-          <ellipse cx="100" cy="112" rx="48" ry="42" fill="url(#gFFD36E)"/>
-          <circle cx="100" cy="66" r="4" fill="#D9771A" opacity=".7"/>
-          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
-        </svg></div>
+        <img class="fc-photo" src="img/gyul-card.jpg" alt="바구니에 담긴 제주 감귤" loading="lazy"></div>
         <div class="fc-body">
           <h4>감귤<span>MANDARIN</span></h4>
           <p>성산 밭에서 햇볕과 바람을 맞고 자란 제주 감귤. 새콤달콤한 맛이 가장 좋을 때 따서 보내드려요.</p>
@@ -486,14 +482,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
       </article>
       <article class="fcard">
         <div class="fc-art" style="background:#FFF1C9"><span class="fc-badge">PREMIUM</span>
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <defs><radialGradient id="gFFE27A" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#D98E14"/></radialGradient>
-          <filter id="bFFE27A"><feGaussianBlur stdDeviation="5"/></filter></defs>
-          <ellipse cx="100" cy="162" rx="54" ry="8" fill="#000" opacity=".12" filter="url(#bFFE27A)"/>
-          <ellipse cx="100" cy="112" rx="56" ry="50" fill="url(#gFFE27A)"/>
-          <circle cx="100" cy="66" r="4" fill="#D98E14" opacity=".7"/>
-          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
-        </svg></div>
+        <img class="fc-photo" src="img/hwanggeum-card.jpg" alt="나무에 달린 황금향" loading="lazy"></div>
         <div class="fc-body">
           <h4>황금향<span>HWANGGEUMHYANG</span></h4>
           <p>노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.</p>
@@ -507,18 +496,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
       </article>
       <article class="fcard">
         <div class="fc-art" style="background:#EDE3F5"><span class="fc-badge">SEASONAL</span>
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <defs><radialGradient id="gk" cx="38%" cy="35%" r="75%"><stop offset="0" stop-color="#C58BE0"/><stop offset=".55" stop-color="#8C47B5"/><stop offset="1" stop-color="#5E2A83"/></radialGradient>
-          <filter id="bk"><feGaussianBlur stdDeviation="5"/></filter></defs>
-          <ellipse cx="100" cy="162" rx="50" ry="8" fill="#000" opacity=".12" filter="url(#bk)"/>
-          <path d="M88 70 C80 44,70 26,58 14" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M112 70 C120 44,134 28,150 20" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M100 68 C100 40,102 24,104 10" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <ellipse cx="56" cy="16" rx="16" ry="10" fill="#5E9E4E" transform="rotate(-30 56 16)"/>
-          <ellipse cx="152" cy="20" rx="17" ry="10" fill="#5E9E4E" transform="rotate(25 152 20)"/>
-          <ellipse cx="104" cy="10" rx="9" ry="12" fill="#6AAE58"/>
-          <ellipse cx="100" cy="118" rx="52" ry="46" fill="url(#gk)"/>
-        </svg></div>
+        <img class="fc-photo" src="img/kohlrabi-card.jpg" alt="상자에 담긴 제주 콜라비" loading="lazy"></div>
         <div class="fc-body">
           <h4>콜라비<span>KOHLRABI</span></h4>
           <p>아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.</p>
@@ -553,14 +531,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
       </article>
       <article class="fcard">
         <div class="fc-art" style="background:#F8D6D0"><span class="fc-badge">PREMIUM</span>
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <defs><radialGradient id="gFF9C6E" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FF9C6E"/><stop offset=".55" stop-color="#E8562E"/><stop offset="1" stop-color="#B33A1C"/></radialGradient>
-          <filter id="bFF9C6E"><feGaussianBlur stdDeviation="5"/></filter></defs>
-          <ellipse cx="100" cy="162" rx="59" ry="8" fill="#000" opacity=".12" filter="url(#bFF9C6E)"/>
-          <ellipse cx="100" cy="112" rx="61" ry="46" fill="url(#gFF9C6E)"/>
-          <circle cx="100" cy="66" r="4" fill="#B33A1C" opacity=".7"/>
-          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
-        </svg></div>
+        <img class="fc-photo" src="img/redhyang-card.jpg" alt="하우스에서 익은 레드향" loading="lazy"></div>
         <div class="fc-body">
           <h4>레드향<span>REDHYANG</span></h4>
           <p>붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.</p>
