@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -207,6 +207,26 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 .slot-tag{position:absolute;top:-11px;left:18px;background:var(--gyul);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
 
 /* PRODUCTS */
+.products{background:#FFF3DC}
+.fruit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.fcard{background:#fff;display:flex;flex-direction:column}
+.fc-art{position:relative;aspect-ratio:5/4;display:grid;place-items:center}
+.fc-art svg{width:78%;height:auto}
+.fc-badge{position:absolute;left:12px;top:12px;background:#fff;font-family:'Oswald',var(--body);font-weight:600;font-size:11.5px;letter-spacing:.12em;padding:4px 9px;color:var(--ink)}
+.fc-body{padding:22px 18px 20px;display:flex;flex-direction:column;flex:1}
+.fc-body h4{font-size:21px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fc-body h4 span{font-family:'Oswald',var(--body);font-weight:500;font-size:11.5px;letter-spacing:.1em;color:#2F5A45}
+.fc-body p{font-size:14px;color:var(--ink-2);margin:10px 0 18px;line-height:1.75}
+.fc-spec{margin-top:auto;border-top:1px solid #dcdcd6}
+.fc-spec div{display:grid;grid-template-columns:64px 1fr;padding:11px 0;border-bottom:1px solid #dcdcd6;font-size:14px}
+.fc-spec dt{color:var(--ink-2)}
+.fc-spec dd{font-weight:800;line-height:1.7}
+.fc-spec dd small{display:block;font-weight:600;font-size:12px;color:var(--ink-2)}
+.fc-spec .tbd{font-style:normal;color:var(--gyul)}
+.fc-btn{margin-top:16px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;font-size:15px;background:#173A2A;color:#fff;cursor:pointer;transition:transform .15s}
+.fc-btn:hover{transform:translateY(-2px)}
+.fc-btn.off{background:#ECEEE9;color:#5C6159;cursor:default;transform:none}
+
 .products{background:var(--gyul-pale)}
 .prod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
 .prod{background:#fff;border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
@@ -269,6 +289,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
 @media (max-width:980px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .fruit-grid{grid-template-columns:repeat(3,1fr)}
   .do-grid{grid-template-columns:1fr}
   .do-items{grid-template-columns:repeat(2,1fr)}
 }
@@ -300,6 +321,12 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
   .topic strong{font-size:13px}
   .reviews{grid-template-columns:1fr}
   .prod-grid{grid-template-columns:1fr 1fr}
+  .fruit-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .fc-body{padding:16px 12px}
+  .fc-body h4{font-size:18px}
+  .fc-body p{font-size:13px}
+  .fc-spec div{grid-template-columns:40px 1fr;font-size:13px}
+  .fc-badge{font-size:10px;left:8px;top:8px}
   .farm-band{grid-template-columns:1fr}
   .yt-grid{grid-template-columns:1fr}
   .blog{padding:22px 18px}
@@ -434,13 +461,117 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
   <div class="wrap">
     <span class="kicker">농산물 구매</span>
     <h2 class="big">밭에서 바로,<br>제철 농산물</h2>
-    <p class="sub">수량을 골라 담고, 아래 ‘주문 문의 보내기’를 누르면 이메일로 주문을 도와드려요.</p>
-    <div class="prod-grid">
-      <div class="prod"><div class="pimg"><img src="img/gyul.jpg" alt="껍질 깐 제주 감귤"></div><div class="prod-b"><h4>감귤</h4><div class="season">제철 11–1월</div><div class="price">15,000원 / 5kg</div><div class="prod-act"><select class="qty"><option>1박스</option><option>2박스</option><option>3박스</option></select><button onclick="addToCart('감귤',this)">담기</button></div></div></div>
-      <div class="prod"><div class="pimg" style="background:linear-gradient(160deg,#FFE08A,#FFC93C)">🟡</div><div class="prod-b"><h4>황금향</h4><div class="season">제철 1–3월</div><div class="price">25,000원 / 3kg</div><div class="prod-act"><select class="qty"><option>1박스</option><option>2박스</option><option>3박스</option></select><button onclick="addToCart('황금향',this)">담기</button></div></div></div>
-      <div class="prod"><div class="pimg"><img src="img/kohlrabi.jpg" alt="제주 콜라비"></div><div class="prod-b"><h4>콜라비</h4><div class="season">제철 12–2월</div><div class="price">12,000원 / 3kg</div><div class="prod-act"><select class="qty"><option>1박스</option><option>2박스</option><option>3박스</option></select><button onclick="addToCart('콜라비',this)">담기</button></div></div></div>
-      <div class="prod"><div class="pimg" style="background:linear-gradient(160deg,#FFB867,#F2711C)">🍊</div><div class="prod-b"><h4>한라봉</h4><div class="season">제철 2–4월</div><div class="price">28,000원 / 3kg</div><div class="prod-act"><select class="qty"><option>1박스</option><option>2박스</option><option>3박스</option></select><button onclick="addToCart('한라봉',this)">담기</button></div></div></div>
-      <div class="prod"><div class="pimg" style="background:linear-gradient(160deg,#FF9A7A,#D9432B)">❤️</div><div class="prod-b"><h4>레드향</h4><div class="season">제철 1–3월</div><div class="price">27,000원 / 3kg</div><div class="prod-act"><select class="qty"><option>1박스</option><option>2박스</option><option>3박스</option></select><button onclick="addToCart('레드향',this)">담기</button></div></div></div>
+    <p class="sub">‘주문하기’를 누르면 장바구니에 한 박스씩 담겨요. 아래 ‘주문 메일 보내기’를 누르면 이메일로 주문을 도와드려요.</p>
+    <div class="fruit-grid">
+      <article class="fcard">
+        <div class="fc-art" style="background:#D5ECEA"><span class="fc-badge">CLASSIC</span>
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="gFFD36E" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFD36E"/><stop offset=".55" stop-color="#F2A12E"/><stop offset="1" stop-color="#D9771A"/></radialGradient>
+          <filter id="bFFD36E"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#000" opacity=".12" filter="url(#bFFD36E)"/>
+          <ellipse cx="100" cy="112" rx="48" ry="42" fill="url(#gFFD36E)"/>
+          <circle cx="100" cy="66" r="4" fill="#D9771A" opacity=".7"/>
+          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
+        </svg></div>
+        <div class="fc-body">
+          <h4>감귤<span>MANDARIN</span></h4>
+          <p>성산 밭에서 햇볕과 바람을 맞고 자란 제주 감귤. 새콤달콤한 맛이 가장 좋을 때 따서 보내드려요.</p>
+          <dl class="fc-spec">
+            <div><dt>출하</dt><dd>11월 ~ 1월</dd></div>
+            <div><dt>규격</dt><dd>5kg</dd></div>
+            <div><dt>가격</dt><dd>15,000원</dd></div>
+          </dl>
+          <button class="fc-btn" onclick="addToCart('감귤',this)">주문하기</button>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-art" style="background:#FFF1C9"><span class="fc-badge">PREMIUM</span>
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="gFFE27A" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#D98E14"/></radialGradient>
+          <filter id="bFFE27A"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <ellipse cx="100" cy="162" rx="54" ry="8" fill="#000" opacity=".12" filter="url(#bFFE27A)"/>
+          <ellipse cx="100" cy="112" rx="56" ry="50" fill="url(#gFFE27A)"/>
+          <circle cx="100" cy="66" r="4" fill="#D98E14" opacity=".7"/>
+          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
+        </svg></div>
+        <div class="fc-body">
+          <h4>황금향<span>HWANGGEUMHYANG</span></h4>
+          <p>노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.</p>
+          <dl class="fc-spec">
+            <div><dt>출하</dt><dd>1월 ~ 3월</dd></div>
+            <div><dt>규격</dt><dd>3kg</dd></div>
+            <div><dt>가격</dt><dd>25,000원</dd></div>
+          </dl>
+          <button class="fc-btn" onclick="addToCart('황금향',this)">주문하기</button>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-art" style="background:#EDE3F5"><span class="fc-badge">SEASONAL</span>
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="gk" cx="38%" cy="35%" r="75%"><stop offset="0" stop-color="#C58BE0"/><stop offset=".55" stop-color="#8C47B5"/><stop offset="1" stop-color="#5E2A83"/></radialGradient>
+          <filter id="bk"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <ellipse cx="100" cy="162" rx="50" ry="8" fill="#000" opacity=".12" filter="url(#bk)"/>
+          <path d="M88 70 C80 44,70 26,58 14" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M112 70 C120 44,134 28,150 20" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M100 68 C100 40,102 24,104 10" stroke="#7FB069" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="56" cy="16" rx="16" ry="10" fill="#5E9E4E" transform="rotate(-30 56 16)"/>
+          <ellipse cx="152" cy="20" rx="17" ry="10" fill="#5E9E4E" transform="rotate(25 152 20)"/>
+          <ellipse cx="104" cy="10" rx="9" ry="12" fill="#6AAE58"/>
+          <ellipse cx="100" cy="118" rx="52" ry="46" fill="url(#gk)"/>
+        </svg></div>
+        <div class="fc-body">
+          <h4>콜라비<span>KOHLRABI</span></h4>
+          <p>아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.</p>
+          <dl class="fc-spec">
+            <div><dt>출하</dt><dd>12월 ~ 2월</dd></div>
+            <div><dt>규격</dt><dd>3kg</dd></div>
+            <div><dt>가격</dt><dd>12,000원</dd></div>
+          </dl>
+          <button class="fc-btn" onclick="addToCart('콜라비',this)">주문하기</button>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-art" style="background:#FFE3C8"><span class="fc-badge">SIGNATURE</span>
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="gFFC27A" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFC27A"/><stop offset=".55" stop-color="#F2862B"/><stop offset="1" stop-color="#C9540F"/></radialGradient>
+          <filter id="bFFC27A"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <ellipse cx="100" cy="162" rx="57" ry="8" fill="#000" opacity=".12" filter="url(#bFFC27A)"/>
+          <ellipse cx="100" cy="118" rx="59" ry="52" fill="url(#gFFC27A)"/>
+          <ellipse cx="100" cy="52" rx="22" ry="18" fill="url(#gFFC27A)"/>
+          <path d="M112 40 C126 24,150 22,162 30 C150 42,128 46,112 40Z" fill="#4E9A5E"/>
+        </svg></div>
+        <div class="fc-body">
+          <h4>한라봉<span>HALLABONG</span></h4>
+          <p>꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.</p>
+          <dl class="fc-spec">
+            <div><dt>출하</dt><dd>2월 ~ 4월</dd></div>
+            <div><dt>규격</dt><dd>3kg</dd></div>
+            <div><dt>가격</dt><dd>28,000원</dd></div>
+          </dl>
+          <button class="fc-btn" onclick="addToCart('한라봉',this)">주문하기</button>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-art" style="background:#F8D6D0"><span class="fc-badge">PREMIUM</span>
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="gFF9C6E" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FF9C6E"/><stop offset=".55" stop-color="#E8562E"/><stop offset="1" stop-color="#B33A1C"/></radialGradient>
+          <filter id="bFF9C6E"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <ellipse cx="100" cy="162" rx="59" ry="8" fill="#000" opacity=".12" filter="url(#bFF9C6E)"/>
+          <ellipse cx="100" cy="112" rx="61" ry="46" fill="url(#gFF9C6E)"/>
+          <circle cx="100" cy="66" r="4" fill="#B33A1C" opacity=".7"/>
+          <path d="M112 58 C126 42,150 40,162 48 C150 60,128 64,112 58Z" fill="#4E9A5E"/>
+        </svg></div>
+        <div class="fc-body">
+          <h4>레드향<span>REDHYANG</span></h4>
+          <p>붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.</p>
+          <dl class="fc-spec">
+            <div><dt>출하</dt><dd>1월 ~ 3월</dd></div>
+            <div><dt>규격</dt><dd>3kg</dd></div>
+            <div><dt>가격</dt><dd>27,000원</dd></div>
+          </dl>
+          <button class="fc-btn" onclick="addToCart('레드향',this)">주문하기</button>
+        </div>
+      </article>
     </div>
     <div class="farm-band">
       <img src="img/citrus.jpg" alt="가지에 달린 제주 감귤">
@@ -473,7 +604,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
   </div>
 </footer>
 
-<div class="cart-bar" id="cartBar"><span>장바구니 <strong id="cartCount">0</strong>박스</span><button onclick="submitOrder()">주문 문의 보내기</button></div>
+<div class="cart-bar" id="cartBar"><span>장바구니 <strong id="cartCount">0</strong>박스</span><button onclick="submitOrder()">주문 메일 보내기</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -569,7 +700,7 @@ chips(); render('all');
 /* ---------- 장바구니 / 문의 (기존 사이트와 동일 동작) ---------- */
 let cart = {};
 function addToCart(name, btn){
-  const n = parseInt(btn.parentElement.querySelector('select').value) || 1;
+  const n = 1;
   cart[name] = (cart[name]||0) + n;
   const total = Object.values(cart).reduce((a,b)=>a+b,0);
   document.getElementById('cartCount').textContent = total;
