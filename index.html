@@ -408,7 +408,7 @@ body.o-lock{overflow:hidden}
   .fc-body h4{font-size:18px}
   .fc-body p{font-size:13px}
   .fc-spec > div{grid-template-columns:36px 1fr;font-size:13px}
-  .fc-opt{font-size:12.5px;gap:4px}
+  .fc-opt{font-size:12.5px;white-space:normal;word-break:keep-all}
   .fc-badge{font-size:10px;left:8px;top:8px}
   .farm-band{grid-template-columns:1fr}
   .yt-grid{grid-template-columns:1fr}
@@ -639,19 +639,25 @@ const FRUITS = [
     options:[{size:'3kg', price:12000}], note:'', ready:true },
   { name:'한라봉', sprite:'img/order/hallabong-single.webp', color:['#FFC27A','#F2862B','#C9540F'], en:'HALLABONG', badge:'SIGNATURE', img:'img/hallabong-card.jpg', alt:'제주 한라봉', bg:'#FFE3C8',
     desc:'꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.', season:'2월 ~ 4월',
-    options:[{size:'3kg', price:28000}], note:'', ready:true },
+    options:[
+      {size:'5kg', label:'선물용 5kg', price:45000, img:'img/order/hb-gift-5k.webp'},
+      {size:'3kg', label:'선물용 3kg', price:30000, img:'img/order/hb-gift-3k.webp'},
+      {size:'5kg', label:'가정용 5kg', price:40000, img:'img/order/hb-home-5k.webp'}], note:'', ready:true },
   { name:'레드향', sprite:'img/order/redhyang-single.webp', color:['#FF9C6E','#E8562E','#B33A1C'], en:'REDHYANG', badge:'PREMIUM', img:'img/redhyang-card.jpg', alt:'하우스에서 익은 레드향', bg:'#F8D6D0',
     desc:'붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.', season:'1월 ~ 3월',
-    options:[{size:'3kg', price:27000}], note:'', ready:true },
+    options:[
+      {size:'5kg', label:'선물용 5kg', price:50000, img:'img/order/rh-gift-5k.webp'},
+      {size:'3kg', label:'선물용 3kg', price:35000, img:'img/order/rh-gift-3k.webp'},
+      {size:'5kg', label:'가정용 5kg', price:45000, img:'img/order/rh-home-5k.webp'}], note:'', ready:true },
 ];
 function renderFruits(){
   const won = n => n.toLocaleString('ko-KR') + '원';
   const TBD = '<em class="tbd">[입력 예정]</em>';
   document.getElementById('fruitGrid').innerHTML = FRUITS.map((f,i)=>{
     const opts = (f.options||[]).slice(0,5);
-    const sizes = opts.length ? opts.map(o=>o.size).join(' · ') : TBD;
+    const sizes = opts.length ? [...new Set(opts.map(o=>o.size))].join(' · ') : TBD;
     const prices = opts.length ? `<span class="fc-opts${opts.length===1?' single':''}">` + opts.map((o,k)=>
-      `<span class="fc-opt">${o.size} ${won(o.price)}</span>`).join('') +
+      `<span class="fc-opt">${o.label||o.size} ${won(o.price)}</span>`).join('') +
       `</span>` + (f.note?`<small>${f.note}</small>`:'') : TBD;
     const btn = f.ready && opts.length ? `<button class="fc-btn" onclick="openOrder(${i})">주문하기</button>`
                                        : `<button class="fc-btn off" disabled>주문 준비 중</button>`;
