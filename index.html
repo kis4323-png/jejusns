@@ -208,7 +208,7 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 
 /* PRODUCTS */
 .products{background:#FFF3DC}
-.fruit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.fruit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
 .fcard{background:#fff;display:flex;flex-direction:column}
 .fc-art{position:relative;aspect-ratio:5/4;display:grid;place-items:center}
 .fc-art{overflow:hidden}
@@ -227,7 +227,7 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 .fc-spec dd small{display:block;font-weight:600;font-size:12px;color:var(--ink-2)}
 .fc-spec .tbd{font-style:normal;color:var(--gyul)}
 .fc-opts{display:flex;flex-direction:column;gap:2px}
-.fc-opt{white-space:nowrap}
+.fc-opt{word-break:keep-all}
 .fc-btn{margin-top:16px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;font-size:15px;background:#173A2A;color:#fff;cursor:pointer;transition:transform .15s}
 .fc-btn:hover{transform:translateY(-2px)}
 .fc-btn.off{background:#ECEEE9;color:#5C6159;cursor:default;transform:none}
@@ -371,7 +371,7 @@ body.o-lock{overflow:hidden}
 @media (max-width:980px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .prod-grid{grid-template-columns:repeat(3,1fr)}
-  .fruit-grid{grid-template-columns:repeat(3,1fr)}
+  .fruit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .do-grid{grid-template-columns:1fr}
   .do-items{grid-template-columns:repeat(2,1fr)}
 }
@@ -403,7 +403,7 @@ body.o-lock{overflow:hidden}
   .topic strong{font-size:13px}
   .reviews{grid-template-columns:1fr}
   .prod-grid{grid-template-columns:1fr 1fr}
-  .fruit-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .fruit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .fc-body{padding:16px 12px}
   .fc-body h4{font-size:18px}
   .fc-body p{font-size:13px}
@@ -633,10 +633,15 @@ const FRUITS = [
     options:[{size:'5kg', price:15000}], note:'', ready:true },
   { name:'황금향', sprite:'', color:['#FFE27A','#F5B82E','#D98E14'], en:'HWANGGEUMHYANG', badge:'PREMIUM', img:'img/hwanggeum-card.jpg', alt:'나무에 달린 황금향', bg:'#FFF1C9',
     desc:'노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.', season:'1월 ~ 3월',
-    options:[{size:'3kg', price:25000}], note:'', ready:true },
+    options:[
+      {size:'5kg', label:'실속형 5kg', price:35000},
+      {size:'5kg', label:'선물용 5kg', price:40000},
+      {size:'3kg', label:'선물용 3kg', price:25000}], note:'', ready:true },
   { name:'콜라비', sprite:'', color:['#C58BE0','#8C47B5','#5E2A83'], en:'KOHLRABI', badge:'SEASONAL', img:'img/kohlrabi-card.jpg', alt:'상자에 담긴 제주 콜라비', bg:'#EDE3F5',
     desc:'아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.', season:'12월 ~ 2월',
-    options:[{size:'3kg', price:12000}], note:'', ready:true },
+    options:[
+      {size:'10kg', price:29000},
+      {size:'7.5kg', price:23000}], note:'', ready:true },
   { name:'한라봉', sprite:'img/order/hallabong-single.webp', color:['#FFC27A','#F2862B','#C9540F'], en:'HALLABONG', badge:'SIGNATURE', img:'img/hallabong-card.jpg', alt:'제주 한라봉', bg:'#FFE3C8',
     desc:'꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.', season:'2월 ~ 4월',
     options:[
