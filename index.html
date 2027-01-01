@@ -221,11 +221,16 @@ h2.big{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,60px)
 .fc-body h4 span{font-family:'Oswald',var(--body);font-weight:500;font-size:11.5px;letter-spacing:.1em;color:#2F5A45}
 .fc-body p{font-size:14px;color:var(--ink-2);margin:10px 0 18px;line-height:1.75}
 .fc-spec{margin-top:auto;border-top:1px solid #dcdcd6}
-.fc-spec div{display:grid;grid-template-columns:64px 1fr;padding:11px 0;border-bottom:1px solid #dcdcd6;font-size:14px}
+.fc-spec > div{display:grid;grid-template-columns:64px 1fr;padding:11px 0;border-bottom:1px solid #dcdcd6;font-size:14px}
 .fc-spec dt{color:var(--ink-2)}
 .fc-spec dd{font-weight:800;line-height:1.7}
 .fc-spec dd small{display:block;font-weight:600;font-size:12px;color:var(--ink-2)}
 .fc-spec .tbd{font-style:normal;color:var(--gyul)}
+.fc-opts{display:flex;flex-direction:column;gap:2px}
+.fc-opt{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;border-radius:6px;margin:0 -4px;padding:0 4px}
+.fc-opt input{accent-color:#173A2A;width:14px;height:14px;margin:0;flex:none}
+.fc-opts.single .fc-opt input{display:none}
+.fc-opts:not(.single) .fc-opt:has(input:checked){background:#EEF3EE}
 .fc-btn{margin-top:16px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;font-size:15px;background:#173A2A;color:#fff;cursor:pointer;transition:transform .15s}
 .fc-btn:hover{transform:translateY(-2px)}
 .fc-btn.off{background:#ECEEE9;color:#5C6159;cursor:default;transform:none}
@@ -328,7 +333,8 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
   .fc-body{padding:16px 12px}
   .fc-body h4{font-size:18px}
   .fc-body p{font-size:13px}
-  .fc-spec div{grid-template-columns:40px 1fr;font-size:13px}
+  .fc-spec > div{grid-template-columns:36px 1fr;font-size:13px}
+  .fc-opt{font-size:12.5px;gap:4px}
   .fc-badge{font-size:10px;left:8px;top:8px}
   .farm-band{grid-template-columns:1fr}
   .yt-grid{grid-template-columns:1fr}
@@ -465,78 +471,7 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
     <span class="kicker">농산물 구매</span>
     <h2 class="big">밭에서 바로,<br>제철 농산물</h2>
     <p class="sub">‘주문하기’를 누르면 장바구니에 한 박스씩 담겨요. 아래 ‘주문 메일 보내기’를 누르면 이메일로 주문을 도와드려요.</p>
-    <div class="fruit-grid">
-      <article class="fcard">
-        <div class="fc-art" style="background:#D5ECEA"><span class="fc-badge">CLASSIC</span>
-        <img class="fc-photo" src="img/gyul-card.jpg" alt="바구니에 담긴 제주 감귤" loading="lazy"></div>
-        <div class="fc-body">
-          <h4>감귤<span>MANDARIN</span></h4>
-          <p>성산 밭에서 햇볕과 바람을 맞고 자란 제주 감귤. 새콤달콤한 맛이 가장 좋을 때 따서 보내드려요.</p>
-          <dl class="fc-spec">
-            <div><dt>출하</dt><dd>11월 ~ 1월</dd></div>
-            <div><dt>규격</dt><dd>5kg</dd></div>
-            <div><dt>가격</dt><dd>15,000원</dd></div>
-          </dl>
-          <button class="fc-btn" onclick="addToCart('감귤',this)">주문하기</button>
-        </div>
-      </article>
-      <article class="fcard">
-        <div class="fc-art" style="background:#FFF1C9"><span class="fc-badge">PREMIUM</span>
-        <img class="fc-photo" src="img/hwanggeum-card.jpg" alt="나무에 달린 황금향" loading="lazy"></div>
-        <div class="fc-body">
-          <h4>황금향<span>HWANGGEUMHYANG</span></h4>
-          <p>노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.</p>
-          <dl class="fc-spec">
-            <div><dt>출하</dt><dd>1월 ~ 3월</dd></div>
-            <div><dt>규격</dt><dd>3kg</dd></div>
-            <div><dt>가격</dt><dd>25,000원</dd></div>
-          </dl>
-          <button class="fc-btn" onclick="addToCart('황금향',this)">주문하기</button>
-        </div>
-      </article>
-      <article class="fcard">
-        <div class="fc-art" style="background:#EDE3F5"><span class="fc-badge">SEASONAL</span>
-        <img class="fc-photo" src="img/kohlrabi-card.jpg" alt="상자에 담긴 제주 콜라비" loading="lazy"></div>
-        <div class="fc-body">
-          <h4>콜라비<span>KOHLRABI</span></h4>
-          <p>아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.</p>
-          <dl class="fc-spec">
-            <div><dt>출하</dt><dd>12월 ~ 2월</dd></div>
-            <div><dt>규격</dt><dd>3kg</dd></div>
-            <div><dt>가격</dt><dd>12,000원</dd></div>
-          </dl>
-          <button class="fc-btn" onclick="addToCart('콜라비',this)">주문하기</button>
-        </div>
-      </article>
-      <article class="fcard">
-        <div class="fc-art" style="background:#FFE3C8"><span class="fc-badge">SIGNATURE</span>
-        <img class="fc-photo" src="img/hallabong-card.jpg" alt="제주 한라봉" loading="lazy"></div>
-        <div class="fc-body">
-          <h4>한라봉<span>HALLABONG</span></h4>
-          <p>꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.</p>
-          <dl class="fc-spec">
-            <div><dt>출하</dt><dd>2월 ~ 4월</dd></div>
-            <div><dt>규격</dt><dd>3kg</dd></div>
-            <div><dt>가격</dt><dd>28,000원</dd></div>
-          </dl>
-          <button class="fc-btn" onclick="addToCart('한라봉',this)">주문하기</button>
-        </div>
-      </article>
-      <article class="fcard">
-        <div class="fc-art" style="background:#F8D6D0"><span class="fc-badge">PREMIUM</span>
-        <img class="fc-photo" src="img/redhyang-card.jpg" alt="하우스에서 익은 레드향" loading="lazy"></div>
-        <div class="fc-body">
-          <h4>레드향<span>REDHYANG</span></h4>
-          <p>붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.</p>
-          <dl class="fc-spec">
-            <div><dt>출하</dt><dd>1월 ~ 3월</dd></div>
-            <div><dt>규격</dt><dd>3kg</dd></div>
-            <div><dt>가격</dt><dd>27,000원</dd></div>
-          </dl>
-          <button class="fc-btn" onclick="addToCart('레드향',this)">주문하기</button>
-        </div>
-      </article>
-    </div>
+    <div class="fruit-grid" id="fruitGrid"></div>
     <div class="farm-band">
       <img src="img/citrus.jpg" alt="가지에 달린 제주 감귤">
       <div>
@@ -579,6 +514,48 @@ footer{padding:34px 0 110px;font-size:13px;color:var(--ink-2)}
    tool  : 사용한 AI (예: 'Claude'), when : 만든 시기
    ============================================================ */
 const BASE = 'https://kis4323-png.github.io/';
+/* ============================================================
+   농산물 카드 — 품목마다 규격별 가격을 최대 5개까지 넣을 수 있어요.
+   options : [{size:'10kg', price:40000}, {size:'5kg', price:28000}, ...]
+   note    : 가격 아래 작은 글씨 (예: '택배비 포함'), 비워두면 안 보여요
+   ready   : false 로 두면 '주문 준비 중' 버튼
+   ============================================================ */
+const FRUITS = [
+  { name:'감귤', en:'MANDARIN', badge:'CLASSIC', img:'img/gyul-card.jpg', alt:'바구니에 담긴 제주 감귤', bg:'#D5ECEA',
+    desc:'성산 밭에서 햇볕과 바람을 맞고 자란 제주 감귤. 새콤달콤한 맛이 가장 좋을 때 따서 보내드려요.', season:'11월 ~ 1월',
+    options:[{size:'5kg', price:15000}], note:'', ready:true },
+  { name:'황금향', en:'HWANGGEUMHYANG', badge:'PREMIUM', img:'img/hwanggeum-card.jpg', alt:'나무에 달린 황금향', bg:'#FFF1C9',
+    desc:'노란빛이 도는 얇은 껍질 속에 과즙이 가득한 만감류. 향이 좋고 단맛이 진합니다.', season:'1월 ~ 3월',
+    options:[{size:'3kg', price:25000}], note:'', ready:true },
+  { name:'콜라비', en:'KOHLRABI', badge:'SEASONAL', img:'img/kohlrabi-card.jpg', alt:'상자에 담긴 제주 콜라비', bg:'#EDE3F5',
+    desc:'아삭하고 달큰한 제주 겨울 채소. 생으로 먹어도, 샐러드나 깍두기로 먹어도 좋아요.', season:'12월 ~ 2월',
+    options:[{size:'3kg', price:12000}], note:'', ready:true },
+  { name:'한라봉', en:'HALLABONG', badge:'SIGNATURE', img:'img/hallabong-card.jpg', alt:'제주 한라봉', bg:'#FFE3C8',
+    desc:'꼭지가 볼록 솟은 제주 대표 만감류. 진한 단맛과 향이 특징입니다.', season:'2월 ~ 4월',
+    options:[{size:'3kg', price:28000}], note:'', ready:true },
+  { name:'레드향', en:'REDHYANG', badge:'PREMIUM', img:'img/redhyang-card.jpg', alt:'하우스에서 익은 레드향', bg:'#F8D6D0',
+    desc:'붉은빛이 도는 껍질이 잘 벗겨지고, 알이 크고 단맛이 높은 겨울 만감류입니다.', season:'1월 ~ 3월',
+    options:[{size:'3kg', price:27000}], note:'', ready:true },
+];
+function renderFruits(){
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const TBD = '<em class="tbd">[입력 예정]</em>';
+  document.getElementById('fruitGrid').innerHTML = FRUITS.map((f,i)=>{
+    const opts = (f.options||[]).slice(0,5);
+    const sizes = opts.length ? opts.map(o=>o.size).join(' · ') : TBD;
+    const prices = opts.length ? `<span class="fc-opts${opts.length===1?' single':''}">` + opts.map((o,k)=>
+      `<label class="fc-opt"><input type="radio" name="opt${i}" value="${o.size}"${k?'':' checked'}>${o.size} ${won(o.price)}</label>`).join('') +
+      `</span>` + (f.note?`<small>${f.note}</small>`:'') : TBD;
+    const btn = f.ready && opts.length ? `<button class="fc-btn" onclick="addToCart('${f.name}',this)">주문하기</button>`
+                                       : `<button class="fc-btn off" disabled>주문 준비 중</button>`;
+    return `<article class="fcard">
+      <div class="fc-art" style="background:${f.bg}"><span class="fc-badge">${f.badge}</span><img class="fc-photo" src="${f.img}" alt="${f.alt}" loading="lazy"></div>
+      <div class="fc-body"><h4>${f.name}<span>${f.en}</span></h4><p>${f.desc}</p>
+        <dl class="fc-spec"><div><dt>출하</dt><dd>${f.season}</dd></div><div><dt>규격</dt><dd>${sizes}</dd></div><div><dt>가격</dt><dd>${prices}</dd></div></dl>
+        ${btn}</div></article>`;
+  }).join('');
+}
+renderFruits();
 /* 블로그 주소를 넣으면 '블로그 보러 가기' 버튼이 바로 연결돼요 (비워두면 문의 섹션으로 이동) */
 const BLOG_URL = '';
 /* AI 강의·웹/앱 제작 사이트(B 사이트) 주소. 비워두면 하단 링크가 숨겨져요 */
@@ -665,6 +642,8 @@ chips(); render('all');
 let cart = {};
 function addToCart(name, btn){
   const n = 1;
+  const opt = btn.closest('.fcard')?.querySelector('.fc-opt input:checked');
+  if (opt) name = name + ' ' + opt.value;
   cart[name] = (cart[name]||0) + n;
   const total = Object.values(cart).reduce((a,b)=>a+b,0);
   document.getElementById('cartCount').textContent = total;
